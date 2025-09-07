@@ -1,0 +1,7 @@
+books
+db.sqlite3
+elibrary
+library
+manage.py
+media
+structure.txt

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ book.title }} - Reviews</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f0f2f5; margin:0; padding:0; }
+        header { background-color: #40739e; color: white; padding: 20px; display:flex; justify-content:space-between; align-items:center; }
+        header h1 { margin: 0; font-size: 22px; }
+        header form button { color:white; text-decoration:none; background:#e84118; padding:8px 15px; border-radius:5px; font-size:14px; border:none; cursor:pointer; transition:0.3s; }
+        header form button:hover { background:#c23616; }
+
+        .container { max-width: 800px; margin: 30px auto; background-color: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .book-info { text-align:center; margin-bottom:30px; }
+        .book-info img { max-width:200px; margin-bottom:10px; border-radius:5px; }
+        .book-info h2 { margin:10px 0 5px; color:#2f3640; }
+        .book-info p { font-size:14px; color:#555; }
+
+        .reviews { margin-top:30px; }
+        .review { border-top:1px solid #ddd; padding:15px 0; }
+        .review img { max-width:150px; margin-top:10px; border-radius:5px; }
+        .review strong { display:block; margin-bottom:5px; color:#40739e; }
+        .review p { margin:5px 0; color:#333; }
+
+        .add-review { margin-top:40px; }
+        .add-review h3 { margin-bottom:15px; color:#2f3640; }
+        .add-review form input[type="text"],
+        .add-review form textarea,
+        .add-review form input[type="file"],
+        .add-review form select { width:100%; padding:10px; margin-bottom:15px; border-radius:5px; border:1px solid #ccc; font-size:14px; }
+        .add-review form button { padding:12px 20px; background-color:#40739e; color:white; border:none; border-radius:5px; cursor:pointer; transition:0.3s; }
+        .add-review form button:hover { background-color:#2f3640; }
+
+        .back-link { margin-top:20px; display:inline-block; color:#40739e; text-decoration:none; }
+        .back-link:hover { text-decoration:underline; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Book Details & Reviews</h1>
+        <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit">Logout</button>
+        </form>
+    </header>
+
+    <div class="container">
+        <!-- Book info -->
+        <div class="book-info">
+            {% if book.cover_image %}
+                <img src="{{ book.cover_image.url }}" alt="{{ book.title }}">
+            {% endif %}
+            <h2>{{ book.title }}</h2>
+            <p><em>by {{ book.author }}</em></p>
+            <p>{{ book.description }}</p>
+        </div>
+
+        <!-- Reviews -->
+        <div class="reviews">
+            <h3>Reviews:</h3>
+            {% if reviews %}
+                {% for review in reviews %}
+                    <div class="review">
+                        <strong>{{ review.user.username }}</strong>
+                        <p>{{ review.review_text }}</p>
+                        <p>⭐ Rating: {{ review.rating }}/5</p>
+                        {% if review.review_image %}
+                            <img src="{{ review.review_image.url }}" alt="Review Image">
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            {% else %}
+                <p>No reviews yet. Be the first to review this book!</p>
+            {% endif %}
+        </div>
+
+        <!-- Add review form -->
+        <div class="add-review">
+            <h3>Add Your Review:</h3>
+            <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                <label for="id_review_text">Your Review:</label><br>
+                {{ form.review_text }}<br><br>
+
+                <label for="id_review_image">Add Image:</label><br>
+                {{ form.review_image }}<br><br>
+
+                <label for="id_rating">Rating (1-5):</label><br>
+                {{ form.rating }}<br><br>
+
+                <button type="submit">Submit Review</button>
+            </form>
+        </div>
+
+        <a href="{% url 'home' %}" class="back-link">← Back to Home</a>
+    </div>
+</body>
+</html>
