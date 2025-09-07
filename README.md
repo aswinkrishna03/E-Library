@@ -17,6 +17,7 @@ The project is designed with a clean interface and serves as a base for building
 
 ## 🛠️ Tech Stack
 - **Frontend:** HTML, CSS, JavaScript  
+- **Backend:** Python (Django)  
 - **Editor:** Visual Studio Code  
 - **Version Control:** Git & GitHub  
 
